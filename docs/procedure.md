@@ -9,11 +9,11 @@
 | 項目 | 状態 |
 |---|---|
 | 要件定義書 v1.2（PDF 全8ページ） | 作成済み。VM、`~/workspace/portfolio-site/docs/`、Google Drive「要件定義書_建築学生ポートフォリオ_v1.2.pdf」に保存済み |
-| ローカル git リポジトリ | 作成済み。`~/workspace/portfolio-site/`、main ブランチ、最新 commit `cbd89d7`「Update requirements PDF to v1.2」。リモートは未設定。指定先は `shkeepzumi-afk/architecture-portfolio`（公開。senzaki が GitHub で作る） |
+| ローカル git リポジトリ | 作成済み。`~/workspace/portfolio-site/`、main ブランチ、最新 commit `8d61a4e`「Record PC OS as Mac」。GitHub には docs（テキスト4件）をスナップショットとして push 済み（commit `0658c38`、2026-12-09）。VM の履歴（8件）と GitHub の履歴は別物。PDF（バイナリ）は GitHub に未反映で、別途アップロードが必要 |
 | Google Drive | 接続済み（2026-12-09）。Drive のファイルを探す・アップロードする・共有することができる |
-| GitHub 連携 | 認証は完了（2026-12-09）。リポジトリの新規作成は Muse の連携ではできない（2026-12-09 に作成を試みて 403 を確認）。senzaki が GitHub で作り、アカウント所有者または組織管理者が「Muse が使えるリポジトリ」として選ぶ。選んだら Muse に教えて、アクセスを確認する |
+| GitHub 連携 | 認証は完了（2026-12-09）。リポジトリの新規作成は Muse の連携ではできない（2026-12-09 に作成を試みて 403 を確認）ため、senzaki が GitHub で `shkeepzumi-afk/architecture-portfolio`（公開・空）を作り、Muse が使えるリポジトリとして選んだ（2026-12-09）。push が通ることを確認済み（commit `0658c38`）。 |
 | 手順書・Orca Bots 指示文 | このファイルが v1.2。次は手順 2（リモート作成・push）から進める |
-| 自分の PC の Claude Code / Orca | 未導入。PC は Mac（2026-12-09 に確認）。手順 3 で Mac 向けに導入する |
+| 自分の PC の Claude Code / Orca | 未導入。PC は Windows（2026-12-09 に訂正。最初は Mac と伝えていたが Windows が正しい）。手順 3 で Windows 向けに導入する |
 
 ## 全体像
 
@@ -43,22 +43,24 @@
 
 連携後にできること：VM のコードを直接 push できる、リポジトリのファイルやコミット履歴・Issue・プルリクエストを読める、GitHub Pages で公開できる。
 
-## 手順 2. リモートを作り、最初のファイルを push する（VM）
+## 手順 2. リモートを作り、最初のファイルを push する（済み — 2026-12-09）
 
-ローカル側は完了済み（`git init`、docs を commit `601608c` に含めた）。残りはリモート側だけ。
+1. senzaki が GitHub（Web）でリポジトリ `shkeepzumi-afk/architecture-portfolio` を公開・空で作った。Muse の連携では新規作成できない（403 を確認済み）。
+2. senzaki がそのリポジトリを Muse が使えるリポジトリとして選んだ。最初は App が入っておらず push が 403 で失敗したが、選択後に再試行して成功した。
+3. Muse が docs（テキスト4件：`README.md`、`docs/requirements.md`、`docs/procedure.md`、`docs/orca-bots.md`）をスナップショットとして push した（GitHub commit `0658c38`「Add portfolio docs (requirements v1.2, procedure v1.2, Orca Bots)」、main ブランチ）。
 
-1. senzaki が GitHub（Web）でリポジトリ `shkeepzumi-afk/architecture-portfolio` を公開で作る。README などは付けずに空で作る。Muse の連携では新規作成できない（403 を確認済み）。
-2. VM でリモートを追加する（例：`git remote add origin <リポジトリ URL>`）。
-3. `main` に push する。
-4. 以後、Orca は git 管理のフォルダでないと登録できないため、必ず git リポジトリの状態を保つ。
+注意点：
+- GitHub 側の履歴はこのスナップショット1件＋初期化コミットのみで、VM のローカル履歴（8件）とは別物。VM から `git push` する形ではないため、VM のリポジトリにリモートは設定していない。同期の記録は `~/workspace/portfolio-site.muse-github-snapshot-sync.json` にある。
+- 要件定義書の PDF（バイナリ）は Muse の仕組みでは上げられないため、GitHub には入っていない。GitHub の画面からアップロードするか、Mac から push するときに入れる。
+- 以後、Orca は git 管理のフォルダでないと登録できないため、必ず git リポジトリの状態を保つ。
 
 ## 手順 3. 自分のパソコンに Claude Code と Orca を入れる（senzaki の PC）
 
-Orca は VM ではなく、**自分のパソコンで動くデスクトップアプリ**。Orca 自体は AI ではなく作業台で、先に Claude Code を入れてログインしておく必要がある。PC は Mac（2026-12-09 に確認済み）。以下は Mac 向けの手順。
+Orca は VM ではなく、**自分のパソコンで動くデスクトップアプリ**。Orca 自体は AI ではなく作業台で、先に Claude Code を入れてログインしておく必要がある。PC は Windows（2026-12-09 に訂正済み。最初は Mac と伝えていた）。以下は Windows 向けの手順。
 
-1. パソコンにリポジトリを clone する。
+1. パソコンにリポジトリを clone する。Git が入っていなければ Git for Windows を先に入れる。
 2. Claude Code を入れてログインする（例：`npm i -g @anthropic-ai/claude-code` → `claude` でログイン）。Node.js が入っていなければ先に入れる。
-3. Orca を orca.dev/download から入れる（Mac なら `brew install --cask stablyai/orca/orca`。`orca` だけの cask は別アプリなので注意）。
+3. Orca を orca.dev/download から Windows 版を入れる。
 4. Orca にプロジェクトフォルダ（clone したリポジトリ）を追加する。
 
 PC の OS（Mac / Windows / Linux）によって導入手順が変わるので、senzaki の OS を確認してから進める。
@@ -104,6 +106,18 @@ senzaki の決定（2026-12-09）：**ダウンロード用 PDF は senzaki 自�
 - PDF の個人情報ルール：載せてよいのは氏名のみ。住所・電話番号・個人メール・生年月日・学籍番号は載せない。所属や顔写真も原則として載せない。ファイル名と PDF のメタデータにも個人情報を入れない。公開前に氏名以外の個人情報がないことを確認する（レビュー観点の1つ）。
 - 作成ボット・レビューボットは、senzaki の PDF ファイルを勝手に差し替えたり、中身を書き換えたりしない。差し替えは senzaki が行う。
 
+### 5-C. Issue で依頼する流れ（2026-12-09 に決定）
+
+senzaki は初学者のため、依頼は GitHub の Issue で行う。Muse が Issue を立て、作成ボットが拾う。
+
+1. Muse が GitHub に Issue を立てる（依頼文・受け入れ基準つき）。最初の Issue は #1「サイトの骨格を作る（シングルページ・仮コンテンツ）」。
+2. 作成ボットは GitHub の Issue を見る設定にしておく。Issue を見つけたら、別の worktree で作業し、ブランチとプルリクエストで返す。
+3. レビューボットが PR をレビューする（`docs/orca-bots.md` の観点で）。
+4. senzaki が PR を確認してマージする。自動マージはしない。
+5. 次の修正も同じ流れで、Muse が新しい Issue を立てる。修正のたびにチャットで頼む必要はないが、Issue の内容はチャットで確認できる。
+
+注意：Muse から Orca のボットへ直接仕事を投げる線はない。Issue が橋渡しになる。ボットが Issue を拾うには、Orca 側で GitHub を見る設定が必要。
+
 ### 5-B. 差し替え手順メモ（D3 — テンプレートの使い方）
 
 手順書の中で短く示すこと（実装時に具体化する）：
@@ -121,8 +135,8 @@ senzaki の決定（2026-12-09）：**ダウンロード用 PDF は senzaki 自�
 
 - [x] 要件定義書 v1.2 を作成した（PDF 全8ページ、VM・Drive・ローカルリポジトリに保存）
 - [x] GitHub 連携の認証が終わった
-- [ ] Muse が使えるリポジトリを選んだ（アカウント所有者／組織管理者の操作）
-- [ ] リモートを作成し、docs を push した（ローカルリポジトリは commit `cbd89d7` まで完了）
+- [x] Muse が使えるリポジトリを選んだ（アカウント所有者／組織管理者の操作）
+- [x] リモートを作成し、docs を push した（GitHub はスナップショット commit `0658c38`。VM の履歴は commit `8d61a4e` まで。PDF は GitHub に未反映）
 - [x] 手順 0 の4つを暫定決定した（佐藤 優斗／宮城工業大学建築学部／シングルページ／デザインは kinako にお任せ／公開先は GitHub Pages（暫定））
 - [ ] 自分の PC に Claude Code を入れてログインした
 - [ ] 自分の PC に Orca を入れてプロジェクトを追加した

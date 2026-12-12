@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="佐藤 優斗 — 建築学生のポートフォリオ。作品とそのプロセスを紹介します。">
+  <title>佐藤 優斗 — ポートフォリオ</title>
+  <script>
+    // 保存されたテーマがあれば描画前に適用する（なければ OS 設定に追従）
+    try {
+      var savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) { /* localStorage が使えない環境では OS 設定のまま */ }
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="#top" data-site="name">佐藤 優斗</a>
+      <nav class="site-nav" aria-label="ページ内メニュー">
+        <a href="#about">自己紹介</a>
+        <a href="#philosophy">考え方</a>
+        <a href="#works">Works</a>
+        <a href="#skills">スキル・経歴</a>
+        <a href="#contact">連絡先</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">ダーク</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 表紙（ヒーロー） -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <h1 id="hero-title" class="hero-anim"><span data-site="name">佐藤 優斗</span><span class="seal" aria-hidden="true"></span></h1>
+          <p class="hero-reading hero-anim delay" data-site="nameReading">さとう ゆうと</p>
+          <p class="tagline hero-anim delay"><span data-site="affiliation">宮城工業大学建築学部</span> / <span data-site="tagline">余白と線で、空間の考え方を伝える。</span></p>
+          <div class="hero-visual hero-anim delay" role="img" aria-label="代表作の画像（差し替え予定）">代表作の画像（差し替え予定）</div>
+          <p class="hero-anim delay">
+            <a class="btn" data-pdf-link href="assets/portfolio.pdf" download>ポートフォリオ PDF をダウンロード</a>
+          </p>
+          <p class="muted hero-anim delay">※ ダウンロード用 PDF は後で差し替えます。ファイルは assets/portfolio.pdf に置きます。</p>
+        </div>
+        <p class="hero-vertical" aria-hidden="true">余白と線で、空間の考え方を伝える。</p>
+      </div>
+      <div class="wrap scroll-hint" aria-hidden="true">
+        <span class="scroll-hint-text">下へ</span>
+        <span class="scroll-hint-line"></span>
+      </div>
+    </section>
+
+
+    <!-- 自己紹介 -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap fade-in">
+        <h2 id="about-title">自己紹介<span class="sec-line" aria-hidden="true"></span></h2>
+        <div class="profile">
+          <div class="portrait" role="img" aria-label="顔写真（差し替え予定）">顔写真（差し替え予定）</div>
+          <div>
+            <p class="profile-name"><strong data-site="name">佐藤 優斗</strong>（<span data-site="affiliation">宮城工業大学建築学部</span>）</p>
+            <p data-site="about">建築を学ぶ学生です。設計では、形の前に「どう過ごすか」「どうつながるか」を考えることを大切にしています。このサイトは、作品とそのプロセスを紹介するためのポートフォリオです。内容はすべて仮のものです。作品素材がそろい次第、差し替えます。</p>
+            <dl class="profile-facts">
+              <div><dt>所属</dt><dd data-site="affiliation">宮城工業大学建築学部</dd></div>
+              <div><dt>肩書き</dt><dd data-site="title">建築学生</dd></div>
+              <div><dt>関心</dt><dd>後で記入します（仮）</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 設計の考え方 -->
+    <section id="philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap fade-in">
+        <h2 id="philosophy-title">設計の考え方<span class="sec-line" aria-hidden="true"></span></h2>
+        <p class="muted">設計で大切にしていること（仮の文章です。本人の言葉に差し替えます）。</p>
+        <div class="principles" id="principles">
+          <!-- data/site.json の principles から js/main.js が描画します -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品一覧 -->
+    <section id="works" aria-labelledby="works-title">
+      <div class="wrap fade-in">
+        <h2 id="works-title">作品<span class="sec-line" aria-hidden="true"></span></h2>
+        <p class="muted">仮の作品 3 件です。素材がそろい次第、タイトル・説明・画像を差し替えます。</p>
+        <div class="works-grid" id="works-grid">
+          <!-- data/works.json から js/main.js が描画します -->
+        </div>
+      </div>
+    </section>
+
+    <!-- スキル・経歴 -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap fade-in">
+        <h2 id="skills-title">スキル・経歴<span class="sec-line" aria-hidden="true"></span></h2>
+        <h3>スキル</h3>
+        <ul class="skills-list">
+          <li><span class="skill-cat">CAD / BIM</span><span>使用ソフトと習熟度は後で記入します</span></li>
+          <li><span class="skill-cat">CG / パース</span><span>使用ソフトと習熟度は後で記入します</span></li>
+          <li><span class="skill-cat">模型製作・手描き</span><span>後で記入します</span></li>
+        </ul>
+        <h3>経歴</h3>
+        <ul class="cv-list">
+          <li><span class="year">—</span><span data-site="affiliation">宮城工業大学建築学部</span> 在学中（受賞・コンペ歴、インターン経験は後で記入します）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 連絡先 -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap fade-in">
+        <h2 id="contact-title">連絡先<span class="sec-line" aria-hidden="true"></span></h2>
+        <p class="contact-lead">作品や設計について、<br>お気軽にご連絡ください。</p>
+        <p>メール：<a data-contact-email>メールアドレスは後で設定します。</a></p>
+        <div class="contact-actions">
+          <a class="btn" data-pdf-link href="assets/portfolio.pdf" download>ポートフォリオ PDF をダウンロード</a>
+        </div>
+        <p class="muted">※ ダウンロード用 PDF は後で差し替えます。PDF には氏名のみを載せます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p>© <span data-site="name">佐藤 優斗</span> — 建築学生ポートフォリオ（骨格 v1 / Issue #1）</p>
+      <a class="to-top" href="#top">上へ戻る</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

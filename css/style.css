@@ -1,0 +1,395 @@
+/* ポートフォリオサイト — シングルページ（骨格 v1 / Issue #1）
+   余白と線を活かしたシンプルで上品な方向性（Mi Zhou 型）。
+   必須アニメーション：導入、スクロール連動フェードイン、ホバー、滑らかなページ内移動。
+   prefers-reduced-motion を尊重する。 */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, svg { max-width: 100%; }
+
+a { color: inherit; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section { padding: var(--space-section) 0; border-top: var(--line); }
+section:first-of-type { border-top: 0; }
+
+h1, h2, h3 { line-height: 1.4; font-weight: 600; margin: 0 0 1rem; }
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+h2 .sec-line {
+  flex: 1 1 3rem;
+  height: 1px;
+  background: var(--color-line);
+  align-self: center;
+  transform-origin: left;
+}
+.fade-in.is-visible h2 .sec-line { animation: line-grow 0.9s ease both; }
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+p { margin: 0 0 1rem; }
+.muted { color: var(--color-muted); font-size: 0.9rem; }
+
+/* 固定メニュー */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--color-header-bg);
+  border-bottom: var(--line);
+  z-index: 10;
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+}
+.site-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+.site-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.site-nav a { text-decoration: none; font-size: 0.9rem; position: relative; }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ヒーロー（方眼の薄いグリッド＝図面のイメージ） */
+.hero {
+  padding: clamp(3rem, 8vw, 6rem) 0 2.5rem;
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-grid { display: grid; gap: 2rem; }
+@media (min-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr auto; align-items: start; }
+}
+.seal {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  background: var(--color-seal);
+  margin-left: 0.18em;
+  vertical-align: baseline;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 9vw, 5.2rem);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+.hero-reading {
+  letter-spacing: 0.45em;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.hero .tagline { font-size: 1.05rem; color: var(--color-muted); }
+.hero-visual {
+  margin-top: 2rem;
+  border: var(--line);
+  background: var(--color-panel);
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  overflow: hidden;
+}
+.hero-visual img { transition: transform 0.6s ease; }
+.hero-visual:hover img { transform: scale(1.03); }
+.hero-vertical {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  letter-spacing: 0.35em;
+  color: var(--color-muted);
+  margin: 0;
+  padding-top: 0.5rem;
+  display: none;
+}
+@media (min-width: 860px) { .hero-vertical { display: block; } }
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  color: var(--color-muted);
+}
+.scroll-hint-text { font-size: 0.7rem; letter-spacing: 0.3em; }
+.scroll-hint-line {
+  width: 4rem;
+  height: 1px;
+  background: var(--color-muted);
+  transform-origin: left;
+  animation: scroll-pulse 2.2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { transform: scaleX(0.35); opacity: 0.4; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+  to { transform: translateX(-50%); }
+}
+
+/* 画像が入ったときは枠いっぱいに表示する（空なら「差し替え予定」の箱のまま） */
+.hero-visual img, .work-visual img, .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ボタン（PDF ダウンロード） */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--color-accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.btn:hover { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-disabled { color: var(--color-muted); border-color: var(--color-muted); cursor: default; }
+.btn-disabled:hover { background: none; color: var(--color-muted); }
+.work-tools { color: var(--color-muted); font-size: 0.85rem; margin-top: 0.5rem; }
+
+/* 設計の考え方 */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.principle {
+  border-top: 2px solid var(--color-text);
+  padding-top: 1rem;
+}
+.principle .p-num {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--color-muted);
+}
+.principle h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  margin: 0.5rem 0;
+}
+.principle p { color: var(--color-muted); font-size: 0.95rem; margin: 0; }
+
+/* Works */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.work {
+  border: var(--line);
+  background: var(--color-card);
+}
+.work-visual {
+  aspect-ratio: 4 / 3;
+  background: var(--color-panel);
+  border-bottom: var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  overflow: hidden;
+}
+.work-visual img { transition: transform 0.5s ease; }
+.work:hover .work-visual img { transform: scale(1.05); }
+.work-body { padding: 1rem 1.25rem 1.25rem; }
+.work-index {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--color-muted);
+}
+.work-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  margin: 0.25rem 0;
+}
+.work-meta { color: var(--color-muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+.work-process {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  counter-reset: step;
+}
+.work-process li {
+  counter-increment: step;
+  padding: 0.3rem 0;
+  border-top: var(--line);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.work-process li::before {
+  content: counter(step, decimal-leading-zero);
+  margin-right: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+
+/* About / Skills / CV */
+.profile { display: grid; gap: 1.5rem; }
+@media (min-width: 700px) { .profile { grid-template-columns: 240px 1fr; } }
+.portrait {
+  aspect-ratio: 4 / 5;
+  background: var(--color-panel);
+  border: var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+.profile-name { font-size: 1.1rem; }
+.profile-facts { margin: 1.5rem 0 0; }
+.profile-facts > div {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.6rem 0;
+  border-bottom: var(--line);
+}
+.profile-facts dt {
+  min-width: 4.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+}
+.profile-facts dd { margin: 0; }
+.skills-list, .cv-list { list-style: none; padding: 0; margin: 0; }
+.skills-list li, .cv-list li {
+  padding: 0.75rem 0;
+  border-bottom: var(--line);
+}
+.skills-list li { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.skill-cat {
+  min-width: 9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.cv-list li { display: flex; gap: 1rem; flex-wrap: wrap; }
+.cv-list .year { min-width: 4rem; color: var(--color-muted); }
+
+/* 連絡先 */
+.contact-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.5rem;
+}
+.contact-actions { margin-top: 1rem; }
+
+/* 導入・スクロール連動アニメーション */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-anim { animation: rise-in 0.7s ease both; }
+.hero-anim.delay { animation-delay: 0.15s; }
+
+.fade-in { opacity: 0; transition: opacity 0.8s ease; }
+.fade-in.is-visible { opacity: 1; }
+/* 作品カード・考え方カードは少しずつずらして出す */
+.works-grid .work:nth-child(2), .principles .principle:nth-child(2) { transition-delay: 0.1s; }
+.works-grid .work:nth-child(3), .principles .principle:nth-child(3) { transition-delay: 0.2s; }
+.works-grid .work:nth-child(4) { transition-delay: 0.3s; }
+.works-grid .work:nth-child(5) { transition-delay: 0.4s; }
+
+/* 動きを減らす設定を尊重 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-anim, .scroll-hint-line { animation: none; }
+  .fade-in { opacity: 1; transition: none; }
+  .fade-in.is-visible h2 .sec-line { animation: none; }
+  .work-visual img, .hero-visual img { transition: none; }
+  .work:hover .work-visual img, .hero-visual:hover img { transform: none; }
+}
+
+.site-footer {
+  border-top: var(--line);
+  padding: 2rem 0 3rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-grid p { margin: 0; }
+.to-top { text-decoration: none; letter-spacing: 0.2em; font-size: 0.75rem; }
+.to-top:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* キーボード操作時のフォーカス */
+a:focus-visible, .btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* テーマ切り替え（ライト／ダーク） */
+.theme-toggle {
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--color-text);
+  background: none;
+  border: var(--line);
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--color-text); }
+body, .site-header, .work, .hero-visual, .work-visual, .portrait {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .site-header, .work, .hero-visual, .work-visual, .portrait { transition: none; }
+}
